@@ -2,7 +2,7 @@ networks:
   default:
      driver: bridge
      name: roboshop
-     #external: true # created network already using docker network roboshopservices:
+     external: true # This tells Docker Compose to reuse your existing network instead of creating a new one.
 volumes:
   mongodb:
   redis:
@@ -37,7 +37,7 @@ services:
     - catalogue
     - redis
   mysql:  
-    image: shirisha104/mysql:v1
+    image: shirisha104/mysql:v2
     container_name: mysql
     volumes:
     - mysql:/var/lib/mysql
